@@ -29681,6 +29681,240 @@ html body #root .app .main .content > div {
   }
   .content, body.lmv-v2 .content { padding-bottom: 24px !important; }
 }
+
+/* ══════════════════════════════════════════════════════════════
+   🔁 REDESIGN COMPLETO — SOLO TELEFONO (max-width:767px)
+   Design system mobile: moderno, leggibile, facile da usare.
+   Rispetta tema (scuro/chiaro) e colore accent scelti dall'utente.
+   iPad e desktop NON vengono toccati.
+   ══════════════════════════════════════════════════════════════ */
+@media (max-width: 767px) {
+
+  /* ── TOKEN DI DESIGN TELEFONO ── */
+  body {
+    --font-body: 'Plus Jakarta Sans', Inter, -apple-system, sans-serif;
+    --font-head: 'Sora', 'Plus Jakarta Sans', sans-serif;
+    --m-radius: 18px;
+    --m-radius-sm: 12px;
+    --m-card-bg: var(--surface);
+    --m-card-border: var(--border);
+    --m-card-shadow: 0 2px 14px rgba(0,0,0,.16);
+    font-family: var(--font-body) !important;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* ── STRUTTURA ── */
+  .app { background: var(--bg) !important; }
+  .content { padding: 14px 14px calc(100px + env(safe-area-inset-bottom, 0px)) !important; }
+
+  /* ── TOPBAR ── */
+  .topbar {
+    height: calc(54px + env(safe-area-inset-top, 0px)) !important;
+    padding: env(safe-area-inset-top, 0px) 14px 0 !important;
+    background: var(--bg) !important;
+    background: color-mix(in srgb, var(--bg) 86%, transparent) !important;
+    backdrop-filter: blur(22px) saturate(1.5);
+    -webkit-backdrop-filter: blur(22px) saturate(1.5);
+    border-bottom: 1px solid var(--border) !important;
+    box-sizing: border-box !important;
+  }
+  .pt {
+    font-family: var(--font-head) !important;
+    font-weight: 700 !important;
+    font-size: 1.06rem !important;
+    letter-spacing: -.01em;
+    color: var(--text) !important;
+  }
+  .tr { gap: 6px !important; }
+  .tbb {
+    width: 38px !important; height: 38px !important;
+    border-radius: 12px !important;
+    background: var(--surface2) !important;
+    border: 1px solid var(--border) !important;
+    color: var(--text) !important;
+    font-size: .95rem;
+  }
+  .tbb:active { transform: scale(.9); }
+  .mobile-menu-btn { width: 40px !important; height: 40px !important; border-radius: 12px !important; }
+  .ua { width: 30px !important; height: 30px !important; font-size: .8rem !important; }
+
+  /* ── BOTTOM NAV (stile iOS, indicatore attivo) ── */
+  .bottom-nav {
+    height: calc(62px + env(safe-area-inset-bottom, 0px)) !important;
+    padding: 0 6px env(safe-area-inset-bottom, 0px) !important;
+    background: var(--surface) !important;
+    background: color-mix(in srgb, var(--surface) 88%, transparent) !important;
+    backdrop-filter: blur(26px) saturate(1.6);
+    -webkit-backdrop-filter: blur(26px) saturate(1.6);
+    border-top: 1px solid var(--border) !important;
+    box-shadow: 0 -6px 28px rgba(0,0,0,.18);
+    align-items: stretch !important;
+  }
+  .bottom-nav-item {
+    position: relative;
+    gap: 3px !important;
+    color: var(--text3) !important;
+    font-weight: 600;
+    padding-top: 9px !important;
+    transition: color .2s, transform .15s;
+  }
+  .bottom-nav-item svg, .bottom-nav-item img { width: 24px !important; height: 24px !important; }
+  .bottom-nav-item span { font-size: .64rem !important; letter-spacing: .01em; }
+  .bottom-nav-item.active { color: var(--accent) !important; font-weight: 700; }
+  .bottom-nav-item.active::before {
+    content: '';
+    position: absolute;
+    top: 3px; left: 50%; transform: translateX(-50%);
+    width: 22px; height: 3px; border-radius: 3px;
+    background: var(--accent);
+  }
+  .bottom-nav-item:active { transform: scale(.92); }
+
+  /* ── CARD ── */
+  .card {
+    background: var(--m-card-bg) !important;
+    border: 1px solid var(--m-card-border) !important;
+    border-radius: var(--m-radius) !important;
+    padding: 16px !important;
+    box-shadow: var(--m-card-shadow) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  .card:active { transform: scale(.99); }
+
+  /* ── TITOLI DI SEZIONE ── */
+  .sh {
+    margin-bottom: 14px !important;
+    padding-bottom: 10px !important;
+    border-bottom: 1px solid var(--border) !important;
+  }
+  .sht {
+    font-family: var(--font-head) !important;
+    font-weight: 700 !important;
+    font-size: 1.16rem !important;
+    letter-spacing: -.01em;
+    color: var(--text) !important;
+  }
+
+  /* ── BOTTONI ── */
+  .btn {
+    min-height: 44px !important;
+    border-radius: var(--m-radius-sm) !important;
+    font-weight: 600 !important;
+    font-size: .9rem !important;
+    padding: 10px 18px !important;
+    transition: transform .15s, filter .2s;
+  }
+  .btn:active { transform: scale(.96); filter: brightness(.92); }
+  .btn.bt, .btn.bg {
+    background: var(--g1) !important;
+    color: #fff !important;
+    border: none !important;
+    box-shadow: 0 4px 16px rgba(244,63,94,.3);
+  }
+  .btn.bs { background: var(--surface2) !important; border: 1px solid var(--border) !important; color: var(--text) !important; }
+
+  /* ── CAMPI / INPUT ── */
+  .field, .txi, .cinp {
+    min-height: 44px !important;
+    border-radius: var(--m-radius-sm) !important;
+    background: var(--surface2) !important;
+    border: 1px solid var(--border) !important;
+    color: var(--text) !important;
+    font-size: .95rem !important;
+    padding: 11px 14px !important;
+  }
+  .field:focus, .txi:focus, .cinp:focus {
+    border-color: var(--accent) !important;
+    box-shadow: 0 0 0 3px rgba(244,63,94,.18);
+    outline: none;
+  }
+  .fl label { font-size: .8rem !important; font-weight: 600; color: var(--text2); }
+
+  /* ── GRIGLIE ── */
+  .cg { grid-template-columns: 1fr !important; gap: 12px !important; }
+  .sg { grid-template-columns: repeat(2, 1fr) !important; gap: 10px !important; }
+
+  /* ── PULSANTI ICONA ── */
+  .ib {
+    width: 34px !important; height: 34px !important;
+    border-radius: 10px !important;
+    background: var(--surface2) !important;
+    border: 1px solid var(--border) !important;
+    color: var(--text) !important;
+  }
+
+  /* ── FAB (creazione rapida) ── */
+  .quick-create-fab {
+    width: 56px !important; height: 56px !important;
+    border-radius: 18px !important;
+    bottom: calc(86px + env(safe-area-inset-bottom, 0px)) !important;
+    right: 16px !important;
+    box-shadow: 0 8px 24px rgba(244,63,94,.4) !important;
+  }
+
+  /* ── LOGIN ── */
+  .lp { padding: 16px !important; align-items: center; }
+  .lb {
+    border-radius: 24px !important;
+    padding: 32px 24px !important;
+    background: var(--surface) !important;
+    border: 1px solid var(--border) !important;
+    box-shadow: 0 24px 60px rgba(0,0,0,.4) !important;
+    max-width: 100% !important;
+  }
+  .gb {
+    min-height: 50px !important;
+    border-radius: 14px !important;
+    font-size: .95rem !important;
+    background: var(--surface2) !important;
+    border: 1px solid var(--border) !important;
+    color: var(--text) !important;
+  }
+  .gb:active { transform: scale(.98); }
+  .ltabs { background: var(--surface2) !important; border-radius: 12px !important; padding: 4px !important; }
+  .ltab { border-radius: 9px !important; padding: 10px !important; font-size: .88rem !important; font-weight: 600; }
+  .ltab.active { background: var(--accent) !important; color: #fff !important; }
+  .lerr { border-radius: var(--m-radius-sm) !important; font-size: .84rem !important; }
+
+  /* ── MENU LATERALE MOBILE (drawer) ── */
+  .mobile-menu, body.lmv-v2 .mobile-menu {
+    background: var(--surface) !important;
+    border-right: 1px solid var(--border) !important;
+    padding-top: calc(env(safe-area-inset-top, 0px) + 20px) !important;
+  }
+  .mobile-menu-title { font-family: var(--font-head) !important; font-weight: 700; }
+  .mobile-menu-section-title { font-size: .7rem !important; letter-spacing: .08em; text-transform: uppercase; color: var(--text3); }
+  .mobile-menu-item {
+    min-height: 46px !important;
+    border-radius: var(--m-radius-sm) !important;
+    font-size: .92rem !important;
+  }
+  .mobile-menu-item.active { background: color-mix(in srgb, var(--accent) 14%, transparent) !important; color: var(--accent) !important; }
+
+  /* ── MODALI ── */
+  .modal { border-radius: 20px !important; }
+  .mbg { padding: 16px !important; align-items: center !important; justify-content: center !important; }
+
+  /* ── TESTO E NUMERI PIÙ LEGGIBILI ── */
+  .sv { font-size: 1.32rem !important; line-height: 1.2; }
+  .sl { font-size: .74rem !important; }
+  .ptabs { gap: 6px !important; }
+  .ptab { padding: 7px 12px !important; font-size: .78rem !important; border-radius: 10px !important; }
+  .stab { min-height: 40px !important; }
+
+  /* ── LISTE / VOCI ── */
+  .pwi, .txi, .evi, .todo-item, .note-card {
+    border-radius: var(--m-radius-sm) !important;
+  }
+
+  /* ── MINI PLAYER: sempre sopra, bordi puliti ── */
+  .sp-global-player {
+    border-radius: 16px !important;
+    box-shadow: 0 8px 30px rgba(0,0,0,.35) !important;
+  }
+}
 </style>
 <script>
 (function(){
