@@ -1,4 +1,4 @@
-const CACHE_NAME = 'lamyavita-v3.6';
+const CACHE_NAME = 'lamyavita-v4.6';
 const urlsToCache = [
   '/LaMiaVita/', '/LaMiaVita/index.html',
   'https://unpkg.com/react@18/umd/react.production.min.js',
